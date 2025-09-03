@@ -1,0 +1,124 @@
+%% Auteur: Simon-Pierre Boucher, Université Laval
+
+\subsection{Data Sources and Sample Selection}
+
+Our analysis uses a balanced panel dataset of large financial institutions from the United States and Canada over the period 2005-2022. This timeframe encompasses both the 2007-2010 financial crisis and the COVID-19 crisis (2020-2021), allowing us to examine how different types of economic shocks affect the relationship between leverage and default risk.
+
+The sample includes the largest banking institutions in both countries, specifically:
+
+\begin{itemize}
+    \item United States: JPMorgan Chase, Bank of America, Citigroup, Wells Fargo, Goldman Sachs, Morgan Stanley, U.S. Bancorp, and PNC Financial
+    \item Canada: Royal Bank of Canada, Toronto-Dominion Bank, Bank of Nova Scotia, Bank of Montreal, Canadian Imperial Bank of Commerce, and National Bank of Canada
+\end{itemize}
+
+Financial data for these institutions were collected from S\&P Global Market Intelligence, including quarterly balance sheet and income statement information. Market data, including stock prices and volatilities, were obtained from Bloomberg.
+
+\subsection{Variable Definitions}
+
+\subsubsection{Dependent Variable}
+
+Our primary dependent variable is the estimated probability of default (PD) for each financial institution. Following the structural approach pioneered by \citet{merton1974pricing}, we estimate default probabilities using a model that incorporates the institution's market value of equity, book value of debt, and equity volatility. Specifically, we use the CreditGrades methodology \citep{finger2002creditgrades}, which extends the Merton model to account for stochastic default barriers and recovery rates.
+
+\subsubsection{Independent Variables}
+
+The main independent variable of interest is the leverage ratio, defined as:
+
+\begin{equation}
+\text{Leverage Ratio} = \frac{\text{Total Assets}}{\text{Tier 1 Capital}}
+\end{equation}
+
+This definition follows the Basel framework's approach to leverage, representing the number of dollars in assets for each dollar of Tier 1 capital. Higher values indicate greater leverage.
+
+We also define several indicator variables to capture different economic periods:
+
+\begin{itemize}
+    \item Financial Crisis: Equal to 1 for quarters from Q3 2007 through Q4 2010, 0 otherwise
+    \item COVID Crisis: Equal to 1 for quarters from Q1 2020 through Q4 2021, 0 otherwise
+    \item Crisis Period: Equal to 1 for either Financial Crisis or COVID Crisis periods, 0 otherwise
+    \item Post-Financial Crisis: Equal to 1 for quarters from Q1 2011 through Q4 2019, 0 otherwise
+    \item Post-COVID: Equal to 1 for quarters from Q1 2022 onward, 0 otherwise
+    \item Post Crisis: Equal to 1 for either Post-Financial Crisis or Post-COVID periods, 0 otherwise
+    \item Normal: Equal to 1 for periods that are neither Crisis nor Post Crisis periods, 0 otherwise
+\end{itemize}
+
+Additionally, we include a country indicator (USA) equal to 1 for U.S. financial institutions and 0 for Canadian institutions.
+
+\subsection{Panel Data Fixed Effects Models}
+
+Our empirical analysis employs a series of fixed effects regression models to analyze the relationship between leverage ratios and default probabilities of financial institutions while controlling for crisis periods and country-specific effects. The general specification of our panel data models can be represented as:
+
+\begin{equation}
+Y_{it} = \alpha + X_{it}\beta + \mu_i + \lambda_t + \varepsilon_{it}
+\end{equation}
+
+where $Y_{it}$ is the default probability of bank $i$ in period $t$, $X_{it}$ represents a vector of explanatory variables including leverage ratio and crisis period indicators, $\mu_i$ captures unobserved bank-specific fixed effects, $\lambda_t$ represents time-specific effects, and $\varepsilon_{it}$ is the error term.
+
+The specific regression models we estimate are as follows:
+
+\begin{align}
+\text{Model 1:} \quad & \text{Default}_{it} = \alpha + \beta_1 \text{Leverage}_{it} + \varepsilon_{it} \\
+\text{Model 2:} \quad & \text{Default}_{it} = \alpha + \beta_1 \text{Leverage}_{it} + \beta_2 \text{Crisis}_{t} + \varepsilon_{it} \\
+\text{Model 3:} \quad & \text{Default}_{it} = \alpha + \beta_1 \text{Leverage}_{it} + \beta_2 \text{Crisis}_{t} + \beta_3 (\text{Leverage}_{it} \times \text{Crisis}_{t}) + \varepsilon_{it} \\
+\text{Model 4:} \quad & \text{Default}_{it} = \alpha + \beta_1 \text{Leverage}_{it} + \beta_2 \text{FinCrisis}_{t} + \beta_3 \text{CovidCrisis}_{t} + \varepsilon_{it} \\
+\text{Model 5:} \quad & \text{Default}_{it} = \alpha + \beta_1 \text{Leverage}_{it} + \beta_2 \text{Crisis}_{t} + \beta_3 (\text{Leverage}_{it} \times \text{Crisis}_{t}) + \beta_4 \text{Country}_i + \varepsilon_{it} \\
+\text{Model 6:} \quad & \text{Default}_{it} = \alpha_i + \beta_1 \text{Leverage}_{it} + \beta_2 \text{Crisis}_{t} + \varepsilon_{it}
+\end{align}
+
+where $\alpha_i$ represents bank-specific fixed effects in Model 6.
+
+For our extended analysis of post-crisis effects, we specify the following models:
+
+\begin{align}
+\text{Model 7:} \quad & \text{Default}_{it} = \alpha + \beta_1 \text{Leverage}_{it} + \beta_2 \text{PostCrisis}_{t} + \varepsilon_{it} \\
+\text{Model 8:} \quad & \text{Default}_{it} = \alpha + \beta_1 \text{Leverage}_{it} + \beta_2 \text{PostCrisis}_{t} + \beta_3 (\text{Leverage}_{it} \times \text{PostCrisis}_{t}) + \varepsilon_{it} \\
+\text{Model 9:} \quad & \text{Default}_{it} = \alpha + \beta_1 \text{Leverage}_{it} + \beta_2 \text{Crisis}_{t} + \beta_3 \text{PostCrisis}_{t} + \varepsilon_{it} \\
+\text{Model 10:} \quad & \text{Default}_{it} = \alpha + \beta_1 \text{Leverage}_{it} + \sum_{p=1}^{4} \gamma_p \text{Period}_{pt} + \varepsilon_{it} \\
+\text{Model 11:} \quad & \text{Default}_{it} = \alpha + \beta_1 \text{Leverage}_{it} + \sum_{p=1}^{4} \gamma_p \text{Period}_{pt} + \sum_{p=1}^{4} \delta_p (\text{Leverage}_{it} \times \text{Period}_{pt}) + \beta_2 \text{Country}_i + \varepsilon_{it} \\
+\text{Model 12:} \quad & \text{Default}_{it} = \alpha_i + \beta_1 \text{Leverage}_{it} + \sum_{p=1}^{4} \gamma_p \text{Period}_{pt} + \varepsilon_{it}
+\end{align}
+
+where $\text{Period}_{pt}$ represents indicators for different time periods (Financial Crisis, Normal, Post-Covid, and Post-Financial Crisis).
+
+The use of fixed effects in Models 6 and 12 allows us to control for unobserved time-invariant heterogeneity across banks. This approach effectively removes the influence of stable bank characteristics that might correlate with both leverage ratios and default probabilities, thereby providing more consistent estimates of the main coefficients of interest. Additionally, by including crisis and post-crisis period indicators, we can examine how the relationship between leverage and default risk changes during different economic conditions.
+
+\subsection{Descriptive Statistics}
+
+Before presenting our regression results, we examine the descriptive statistics for our sample. Table \ref{tab:descriptive_stats} presents the mean and median leverage ratios and default probabilities by country and time period.
+
+\begin{table}[!htbp]
+\caption{Descriptive Statistics by Country and Period}
+\label{tab:descriptive_stats}
+\centering
+\small
+\begin{threeparttable}
+\begin{tabular}{lccccc}
+\toprule
+Period & Country & Observations & \multicolumn{2}{c}{Leverage Ratio} & Default Probability \\
+\cmidrule(lr){4-5}
+ & & & Mean & Median & Mean \\
+\midrule
+Covid Crisis & Canada & 10 & 17.1 & 17.0 & 0.815 \\
+Covid Crisis & USA & 10 & 11.6 & 11.4 & 0.941 \\
+Financial Crisis & Canada & 20 & 18.3 & 18.1 & 0.869 \\
+Financial Crisis & USA & 20 & 11.9 & 11.9 & 0.939 \\
+Normal & Canada & 67 & 19.8 & 19.6 & 0.783 \\
+Normal & USA & 49 & 11.5 & 12.7 & 0.920 \\
+Post-Covid & Canada & 15 & 17.4 & 17.4 & 0.710 \\
+Post-Covid & USA & 15 & 11.7 & 11.6 & 0.884 \\
+Post-Financial Crisis & Canada & 45 & 16.0 & 16.3 & 0.724 \\
+Post-Financial Crisis & USA & 45 & 9.8 & 9.6 & 0.886 \\
+\midrule
+All Periods & Canada & 157 & 18.1 & 17.7 & 0.772 \\
+All Periods & USA & 139 & 11.0 & 11.2 & 0.909 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\small
+\item \textit{Notes:} This table presents descriptive statistics for our sample of financial institutions. The leverage ratio is defined as total assets divided by tier 1 capital. Default probability is estimated using a structural model based on market data. The sample period is divided into five distinct periods: Financial Crisis (2007-2010), Post-Financial Crisis (2011-2019), Normal (periods outside crises), Covid Crisis (2020-2021), and Post-Covid (2022 and after).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The descriptive statistics reveal several interesting patterns. First, Canadian banks consistently maintain higher leverage ratios than U.S. banks across all periods, with an overall mean of 18.1 compared to 11.0 for U.S. banks. Second, default probabilities are consistently lower for Canadian banks (mean of 0.772) compared to U.S. banks (mean of 0.909). Third, both countries exhibit higher default probabilities during crisis periods, but the increase is more pronounced for Canadian banks, suggesting potentially greater sensitivity to crisis conditions despite their higher leverage ratios.
+
+Another notable pattern is the behavior of leverage ratios during post-crisis periods. Both Canadian and U.S. banks exhibit lower leverage ratios in post-crisis periods compared to normal times, likely reflecting regulatory changes and increased risk aversion following financial stress. This is particularly evident in the post-financial crisis period, where U.S. banks' average leverage ratio decreased to 9.8 from 11.5 during normal times.

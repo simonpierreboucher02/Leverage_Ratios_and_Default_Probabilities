@@ -1,0 +1,75 @@
+%% Auteur: Simon-Pierre Boucher, Université Laval
+
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}   % Pour des tables professionnelles
+\usepackage{threeparttable}  % Pour les notes de table
+\usepackage{caption}    % Pour personnaliser les légendes
+\usepackage{amsmath}    % Pour les symboles mathématiques
+\usepackage{siunitx}    % Pour l'alignement des nombres
+\usepackage{geometry}   % Pour la mise en page
+\usepackage{dcolumn}    % Pour les colonnes alignées sur les décimales
+\usepackage{array}      % Pour des fonctionnalités avancées de tableaux
+\usepackage{longtable}  % Pour les tableaux sur plusieurs pages
+\usepackage{graphicx}   % Pour inclure des graphiques
+\usepackage{natbib}     % Pour les citations bibliographiques
+\usepackage{hyperref}   % Pour les liens hypertexte
+\usepackage{xcolor}     % Pour la couleur
+
+\geometry{margin=1in}   % Définir les marges
+
+% Définir un type de colonne aligné sur les décimales
+\newcolumntype{d}[1]{D{.}{.}{#1}}
+
+% Augmenter la taille de la police globale
+\renewcommand{\baselinestretch}{1}  % Espacement entre les lignes
+
+% Taille plus grande pour le titre
+\title{The Relationship Between Leverage Ratios and Default Probabilities: A Comparative Analysis of U.S. and Canadian Banks During Crisis Periods}
+\author{\Large Simon-Pierre Boucher \footnote{Université Laval, Faculté des sciences de l'administration, Département de
+finance, assurance et immobilier}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper examines the relationship between leverage ratios and default probabilities of financial institutions in the United States and Canada, with a particular focus on how this relationship changes during crisis periods. Using a comprehensive dataset covering both the 2007-2010 financial crisis and the COVID-19 crisis, we employ panel data fixed effects models to analyze how leverage affects default risk across different economic conditions. Our findings reveal that while higher leverage ratios are generally associated with lower default probabilities in our sample, this relationship is largely driven by cross-country differences rather than within-bank variations. Canadian banks maintain consistently higher leverage ratios yet exhibit lower default probabilities compared to their U.S. counterparts. Furthermore, we find that crisis periods significantly increase default probabilities, while post-crisis periods show a marked decrease in default risk. The relationship between leverage and default also changes substantively during post-crisis periods. These findings have important implications for banking regulation, suggesting that regulatory frameworks should consider institutional context beyond simple capital metrics and potentially adopt crisis-contingent approaches.
+\end{abstract}
+\newpage
+
+\section{Introduction}
+\input{sections/introduction}
+
+\newpage
+
+\section{Literature Review}
+\input{sections/literature_review}
+
+\newpage
+
+\section{Data and Methodology}
+\input{sections/data_methodology}
+
+\newpage
+
+\section{Results}
+\input{sections/results}
+
+\newpage
+
+\section{Discussion and Implications}
+\input{sections/discussion}
+
+\newpage
+
+\section{Conclusion}
+\input{sections/conclusion}
+
+\newpage
+
+\bibliographystyle{apalike}
+\bibliography{bibliography}
+
+\end{document}

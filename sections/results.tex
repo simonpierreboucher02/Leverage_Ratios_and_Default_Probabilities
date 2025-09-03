@@ -1,0 +1,134 @@
+%% Auteur: Simon-Pierre Boucher, Université Laval
+
+\begin{table}[!htbp]
+\caption{Regression Analysis of Default Probability}
+\label{tab:regression_models1}
+\centering
+\small
+\begin{threeparttable}
+\begin{tabular}{l d{3.6} d{3.6} d{3.6} d{3.6} d{3.6} d{3.6}}
+\toprule
+& \multicolumn{1}{c}{(1)} & \multicolumn{1}{c}{(2)} & \multicolumn{1}{c}{(3)} & \multicolumn{1}{c}{(4)} & \multicolumn{1}{c}{(5)} & \multicolumn{1}{c}{(6)} \\
+\midrule
+\textit{Panel A: Coefficient Estimates} \\
+\\
+Intercept & 0.909696^{***} & 0.894937^{***} & 0.888539^{***} & 0.895317^{***} & 0.746354^{***} & \multicolumn{1}{c}{--} \\
+ & (0.015137) & (0.014835) & (0.015324) & (0.014834) & (0.017111) & \multicolumn{1}{c}{--} \\
+Leverage Ratio & -0.004954^{***} & -0.004976^{***} & -0.004543^{***} & -0.005002^{***} & 0.000631 & 0.001035 \\
+ & (0.000935) & (0.000898) & (0.000936) & (0.000898) & (0.000874) & (0.000877) \\
+Crisis Period &  & 0.074457^{***} & 0.151522^{**} &  & 0.042420 & 0.069646^{***} \\
+ &  & (0.014756) & (0.050279) &  & (0.041974) & (0.011783) \\
+Financial Crisis &  &  &  & 0.084724^{***} &  &  \\
+ &  &  &  & (0.017448) &  &  \\
+Covid Crisis &  &  &  & 0.053928^{*} &  &  \\
+ &  &  &  & (0.023764) &  &  \\
+Country(USA) &  &  &  &  & 0.142467^{***} &  \\
+ &  &  &  &  & (0.011710) &  \\
+Leverage Ratio × Crisis Period &  &  & -0.005193 &  & 0.001761 &  \\
+ &  &  & (0.003240) &  & (0.002703) &  \\
+\\
+\textit{Panel B: Model Statistics} \\
+\\
+Observations & \multicolumn{1}{c}{296} & \multicolumn{1}{c}{296} & \multicolumn{1}{c}{296} & \multicolumn{1}{c}{296} & \multicolumn{1}{c}{296} & \multicolumn{1}{c}{296} \\
+R$^2$ & 0.0872 & 0.1601 & 0.1675 & 0.1636 & 0.4481 & 0.1148 \\
+Adjusted R$^2$ & 0.0841 & 0.1544 & 0.1589 & 0.1550 & 0.4406 & 0.0805 \\
+Residual SE & 0.1062 & 0.1021 & 0.1018 & 0.1020 & 0.0830 & \multicolumn{1}{c}{--} \\
+F Statistic & 28.07^{***} & 27.93^{***} & 19.58^{***} & 19.04^{***} & 59.08^{***} & 18.42^{***} \\
+Fixed Effects & \multicolumn{1}{c}{No} & \multicolumn{1}{c}{No} & \multicolumn{1}{c}{No} & \multicolumn{1}{c}{No} & \multicolumn{1}{c}{No} & \multicolumn{1}{c}{Bank} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\small
+\item \textit{Notes:} This table presents regression results for six models examining the determinants of default probability. Standard errors are in parentheses. Model (1) estimates the baseline effect of leverage ratio. Model (2) adds a crisis period indicator. Model (3) includes the interaction between leverage ratio and crisis periods. Model (4) distinguishes between financial crisis and COVID-19 crisis periods. Model (5) adds country fixed effects. Model (6) employs a panel model with bank fixed effects.
+\item $^{*}p<0.05$; $^{**}p<0.01$; $^{***}p<0.001$
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Post-Crisis Analysis of Default Probability}
+\label{tab:regression_models2}
+\centering
+\small
+\begin{threeparttable}
+\begin{tabular}{l d{3.6} d{3.6} d{3.6} d{3.6} d{3.6} d{3.6}}
+\toprule
+& \multicolumn{1}{c}{(7)} & \multicolumn{1}{c}{(8)} & \multicolumn{1}{c}{(9)} & \multicolumn{1}{c}{(10)} & \multicolumn{1}{c}{(11)} & \multicolumn{1}{c}{(12)} \\
+\midrule
+\textit{Panel A: Coefficient Estimates} \\
+\\
+Intercept & 0.952668^{***} & 0.918889^{***} & 0.933377^{***} & 0.959761^{***} & 0.827454^{***} & \multicolumn{1}{c}{--} \\
+ & (0.016123) & (0.015480) & (0.017200) & (0.025680) & (0.098596) & \multicolumn{1}{c}{--} \\
+Leverage Ratio & -0.005917^{***} & -0.003776^{***} & -0.005707^{***} & -0.005737^{***} & -0.000673 & 0.000341 \\
+ & (0.000902) & (0.000876) & (0.000893) & (0.000896) & (0.006592) & (0.000870) \\
+Post Crisis & -0.070871^{***} & 0.199875^{***} & -0.054377^{***} &  &  &  \\
+ & (0.012125) & (0.037979) & (0.013205) &  &  &  \\
+Crisis Period &  &  & 0.046867^{**} &  &  &  \\
+ &  &  & (0.015855) &  &  &  \\
+Leverage Ratio × Post Crisis &  & -0.019933^{***} &  &  &  &  \\
+ &  & (0.002673) &  &  &  &  \\
+Financial Crisis &  &  &  & 0.031391 & 0.011887 & 0.026474 \\
+ &  &  &  & (0.027260) & (0.101118) & (0.021584) \\
+Normal Period &  &  &  & -0.025898 & -0.036681 & -0.028099 \\
+ &  &  &  & (0.024155) & (0.095792) & (0.019190) \\
+Post Covid &  &  &  & -0.079707^{**} & 0.060440 & -0.081090^{***} \\
+ &  &  &  & (0.028725) & (0.116012) & (0.022740) \\
+Post Financial Crisis &  &  &  & -0.080581^{**} & 0.005918 & -0.072113^{***} \\
+ &  &  &  & (0.024630) & (0.096506) & (0.019511) \\
+Country(USA) &  &  &  &  & 0.119702^{***} &  \\
+ &  &  &  &  & (0.013952) &  \\
+LR × Financial Crisis &  &  &  &  & 0.001019 &  \\
+ &  &  &  &  & (0.006852) &  \\
+LR × Normal Period &  &  &  &  & 0.000626 &  \\
+ &  &  &  &  & (0.006535) &  \\
+LR × Post Covid &  &  &  &  & -0.009722 &  \\
+ &  &  &  &  & (0.007899) &  \\
+LR × Post Financial Crisis &  &  &  &  & -0.006152 &  \\
+ &  &  &  &  & (0.006677) &  \\
+\\
+\textit{Panel B: Model Statistics} \\
+\\
+Observations & \multicolumn{1}{c}{296} & \multicolumn{1}{c}{296} & \multicolumn{1}{c}{296} & \multicolumn{1}{c}{296} & \multicolumn{1}{c}{296} & \multicolumn{1}{c}{296} \\
+R$^2$ & 0.1825 & 0.3132 & 0.2062 & 0.2098 & 0.5005 & 0.1760 \\
+Adjusted R$^2$ & 0.1769 & 0.3062 & 0.1981 & 0.1962 & 0.4829 & 0.1349 \\
+Residual SE & 0.1007 & 0.0925 & 0.0994 & 0.0995 & 0.0798 & \multicolumn{1}{c}{--} \\
+F Statistic & 32.70^{***} & 44.40^{***} & 25.29^{***} & 15.40^{***} & 28.55^{***} & 12.00^{***} \\
+Fixed Effects & \multicolumn{1}{c}{No} & \multicolumn{1}{c}{No} & \multicolumn{1}{c}{No} & \multicolumn{1}{c}{No} & \multicolumn{1}{c}{No} & \multicolumn{1}{c}{Bank} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\small
+\item \textit{Notes:} This table presents additional regression results focusing on post-crisis effects. Standard errors are in parentheses. Model (7) estimates the effect of leverage ratio and post-crisis period. Model (8) adds the interaction between leverage ratio and post-crisis periods. Model (9) includes both crisis and post-crisis indicators. Model (10) incorporates separate period indicators. Model (11) presents a complete model with country effects and period interactions. Model (12) employs a panel model with bank fixed effects and all period indicators.
+\item LR = Leverage Ratio
+\item $^{*}p<0.05$; $^{**}p<0.01$; $^{***}p<0.001$
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Impact of Leverage Ratio on Default Probability}
+
+Table \ref{tab:regression_models1} presents our baseline regression results. In Model 1, we observe a significant negative relationship between leverage ratio and default probability ($\beta_1 = -0.00495$, $p < 0.001$), suggesting that higher leverage ratios are associated with lower default risk. This counter-intuitive finding may be explained by the fact that Canadian banks, which have higher leverage ratios (as shown in Table \ref{tab:descriptive_stats}), also exhibit lower default probabilities. This relationship persists in Models 2-4, indicating that it is robust to the inclusion of crisis period indicators.
+
+The crisis period indicator in Model 2 reveals that default probabilities are significantly higher during crisis periods ($\beta_2 = 0.07446$, $p < 0.001$), with an estimated increase of approximately 7.4 percentage points. This aligns with our descriptive statistics, which show elevated default probabilities during both the Financial Crisis and COVID-19 periods across both countries.
+
+Model 3 includes an interaction term between leverage ratio and crisis period, which is negative but not statistically significant ($\beta_3 = -0.00519$, $p = 0.110$). While not reaching conventional significance levels, this suggests a potential trend where the negative relationship between leverage and default probability might be amplified during crisis periods.
+
+Model 4 distinguishes between the Financial Crisis and COVID-19 crisis, finding that both types of crises are associated with higher default probabilities. The effect is larger for the Financial Crisis ($\beta_2 = 0.08472$, $p < 0.001$) compared to the COVID-19 crisis ($\beta_3 = 0.05393$, $p < 0.05$), suggesting that the 2007-2010 financial crisis had a more severe impact on bank default risk.
+
+Importantly, in Model 5, which includes a country indicator, the coefficient on leverage ratio becomes small and statistically insignificant ($\beta_1 = 0.00063$, $p = 0.471$), while the country effect is large and highly significant ($\beta_4 = 0.14247$, $p < 0.001$). This confirms our earlier observation that the apparent negative relationship between leverage and default risk is largely driven by cross-country differences. U.S. banks have significantly higher default probabilities compared to Canadian banks, and this country effect explains much of the variation in default risk.
+
+Model 6 employs a panel approach with bank fixed effects, controlling for time-invariant bank characteristics. In this specification, the leverage ratio coefficient becomes positive but statistically insignificant ($\beta_1 = 0.00104$, $p = 0.239$), while the crisis period effect remains positive and significant ($\beta_2 = 0.06965$, $p < 0.001$). This suggests that, when controlling for bank-specific factors, changes in leverage ratio within banks over time are not strongly associated with changes in default probability, but crisis periods consistently increase default risk.
+
+\subsection{Post-Crisis Effects and Period-Specific Analysis}
+
+Table \ref{tab:regression_models2} extends our analysis to examine post-crisis effects. Model 7 shows that default probabilities are significantly lower in post-crisis periods compared to other periods ($\beta_2 = -0.07087$, $p < 0.001$). This aligns with our descriptive statistics, which show reduced default probabilities in both post-Financial Crisis and post-COVID periods relative to the crisis periods themselves and even compared to normal times.
+
+Model 8 reveals a striking interaction effect: while the main effect of post-crisis is positive and significant ($\beta_2 = 0.19988$, $p < 0.001$), the interaction between leverage ratio and post-crisis is strongly negative and significant ($\beta_3 = -0.01993$, $p < 0.001$). This suggests that the relationship between leverage ratio and default probability changes substantively in post-crisis periods. Specifically, higher leverage ratios are associated with much lower default probabilities during post-crisis periods compared to other times. This could reflect a "cleaning effect" where institutions with risky leverage profiles either fail during crises or significantly reform their capital structures afterward, leaving only healthier institutions with higher leverage ratios.
+
+Model 9 includes both crisis and post-crisis indicators simultaneously. Both effects remain statistically significant but with reduced magnitudes compared to when they are included separately. The crisis effect remains positive ($\beta_2 = 0.04687$, $p < 0.01$), while the post-crisis effect remains negative ($\beta_3 = -0.05438$, $p < 0.001$). This model highlights the importance of considering both crisis and post-crisis dynamics when analyzing bank default risk.
+
+Model 10 incorporates separate indicators for different time periods, with the COVID crisis serving as the reference category. Both post-crisis periods show significantly lower default probabilities: Post-COVID ($\beta_4 = -0.07971$, $p < 0.01$) and Post-Financial Crisis ($\beta_5 = -0.08058$, $p < 0.01$). The coefficients for the Financial Crisis and Normal periods are not statistically significant, suggesting that default probabilities during these periods are not significantly different from the COVID crisis period after controlling for leverage effects.
+
+The most comprehensive specification is Model 11, which includes country effects and interactions between leverage ratio and all period indicators. In this model, only the country effect remains statistically significant ($\beta_2 = 0.11970$, $p < 0.001$), suggesting that after accounting for all these factors, the main driver of default probability differences is the country in which the bank operates. This aligns with our earlier finding about the importance of country-specific factors.
+
+Finally, Model 12 employs a panel approach with bank fixed effects and period indicators. In this specification, both post-crisis periods show significantly lower default probabilities: Post-COVID ($\gamma_3 = -0.08109$, $p < 0.001$) and Post-Financial Crisis ($\gamma_4 = -0.07211$, $p < 0.001$). The leverage ratio coefficient is not statistically significant, again suggesting that within-bank changes in leverage over time have limited impact on default probability once we control for bank fixed effects and time periods.

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="white"/>
+  
+  <!-- Axes -->
+  <line x1="60" y1="350" x2="550" y2="350" stroke="black" stroke-width="2"/>
+  <line x1="60" y1="50" x2="60" y2="350" stroke="black" stroke-width="2"/>
+  
+  <!-- X-axis label -->
+  <text x="300" y="390" font-family="Arial" font-size="16" text-anchor="middle">Leverage Ratio</text>
+  
+  <!-- Y-axis label -->
+  <text x="20" y="200" font-family="Arial" font-size="16" text-anchor="middle" transform="rotate(-90 20 200)">Default Probability</text>
+  
+  <!-- X-axis ticks -->
+  <line x1="60" y1="350" x2="60" y2="355" stroke="black" stroke-width="2"/>
+  <text x="60" y="370" font-family="Arial" font-size="12" text-anchor="middle">5</text>
+  
+  <line x1="142" y1="350" x2="142" y2="355" stroke="black" stroke-width="2"/>
+  <text x="142" y="370" font-family="Arial" font-size="12" text-anchor="middle">10</text>
+  
+  <line x1="224" y1="350" x2="224" y2="355" stroke="black" stroke-width="2"/>
+  <text x="224" y="370" font-family="Arial" font-size="12" text-anchor="middle">15</text>
+  
+  <line x1="306" y1="350" x2="306" y2="355" stroke="black" stroke-width="2"/>
+  <text x="306" y="370" font-family="Arial" font-size="12" text-anchor="middle">20</text>
+  
+  <line x1="388" y1="350" x2="388" y2="355" stroke="black" stroke-width="2"/>
+  <text x="388" y="370" font-family="Arial" font-size="12" text-anchor="middle">25</text>
+  
+  <line x1="470" y1="350" x2="470" y2="355" stroke="black" stroke-width="2"/>
+  <text x="470" y="370" font-family="Arial" font-size="12" text-anchor="middle">30</text>
+  
+  <!-- Y-axis ticks -->
+  <line x1="55" y1="350" x2="60" y2="350" stroke="black" stroke-width="2"/>
+  <text x="45" y="354" font-family="Arial" font-size="12" text-anchor="end">0.6</text>
+  
+  <line x1="55" y1="290" x2="60" y2="290" stroke="black" stroke-width="2"/>
+  <text x="45" y="294" font-family="Arial" font-size="12" text-anchor="end">0.7</text>
+  
+  <line x1="55" y1="230" x2="60" y2="230" stroke="black" stroke-width="2"/>
+  <text x="45" y="234" font-family="Arial" font-size="12" text-anchor="end">0.8</text>
+  
+  <line x1="55" y1="170" x2="60" y2="170" stroke="black" stroke-width="2"/>
+  <text x="45" y="174" font-family="Arial" font-size="12" text-anchor="end">0.9</text>
+  
+  <line x1="55" y1="110" x2="60" y2="110" stroke="black" stroke-width="2"/>
+  <text x="45" y="114" font-family="Arial" font-size="12" text-anchor="end">1.0</text>
+  
+  <!-- Data points - USA (red) -->
+  <circle cx="142" cy="170" r="5" fill="red"/>
+  <circle cx="130" cy="170" r="5" fill="red"/>
+  <circle cx="155" cy="165" r="5" fill="red"/>
+  <circle cx="120" cy="180" r="5" fill="red"/>
+  <circle cx="125" cy="175" r="5" fill="red"/>
+  <circle cx="115" cy="160" r="5" fill="red"/>
+  <circle cx="135" cy="170" r="5" fill="red"/>
+  <circle cx="130" cy="175" r="5" fill="red"/>
+  
+  <!-- Data points - Canada (blue) -->
+  <circle cx="270" cy="240" r="5" fill="blue"/>
+  <circle cx="285" cy="235" r="5" fill="blue"/>
+  <circle cx="265" cy="250" r="5" fill="blue"/>
+  <circle cx="280" cy="245" r="5" fill="blue"/>
+  <circle cx="290" cy="230" r="5" fill="blue"/>
+  <circle cx="275" cy="240" r="5" fill="blue"/>
+  <circle cx="295" cy="235" r="5" fill="blue"/>
+  <circle cx="260" cy="245" r="5" fill="blue"/>
+  
+  <!-- Regression line - USA (red) -->
+  <line x1="100" y1="165" x2="180" y2="185" stroke="red" stroke-width="2"/>
+  
+  <!-- Regression line - Canada (blue) -->
+  <line x1="240" y1="260" x2="320" y2="220" stroke="blue" stroke-width="2"/>
+  
+  <!-- Legend -->
+  <rect x="450" y="70" width="120" height="80" fill="white" stroke="black"/>
+  <circle cx="470" cy="90" r="5" fill="red"/>
+  <text x="485" y="95" font-family="Arial" font-size="14">U.S. Banks</text>
+  <circle cx="470" cy="120" r="5" fill="blue"/>
+  <text x="485" y="125" font-family="Arial" font-size="14">Canadian Banks</text>
+  
+  <!-- Title -->
+  <text x="300" y="30" font-family="Arial" font-size="18" font-weight="bold" text-anchor="middle">Relationship Between Leverage Ratio and Default Probability</text>
+</svg>

@@ -1,0 +1,66 @@
+%% Auteur: Simon-Pierre Boucher, Université Laval
+
+\subsection{Leverage Ratio and Default Risk}
+
+The relationship between leverage ratios and default probabilities is more complex than often assumed. In our baseline model, we find a counterintuitive negative relationship between leverage ratio and default probability. However, this relationship largely disappears when we control for country effects, suggesting that cross-country differences in banking systems and regulations play a crucial role in determining default risk.
+
+Canadian banks maintain consistently higher leverage ratios than U.S. banks (18.1 vs. 11.0 on average), yet exhibit lower default probabilities (0.772 vs. 0.909). This pattern suggests that the institutional and regulatory framework within which banks operate may be more important for default risk than simple leverage metrics. The Canadian banking system's more conservative approach to risk management, despite higher leverage ratios, appears to contribute to greater stability.
+
+This finding aligns with research by \citet{ratnovski2009bank} and \citet{allen2007comparing}, who attribute the resilience of Canadian banks to stronger regulatory oversight, more conservative business models, and a more concentrated banking structure. Our results suggest that simple leverage ratios may not capture the full complexity of bank risk profiles, especially when comparing institutions across different regulatory regimes.
+
+% \begin{figure}[!htbp]
+% \centering
+% \includegraphics{figures/leverage_default_relation.svg}
+% \caption{Relationship between Leverage Ratio and Default Probability by Country}
+% \label{fig:leverage_default}
+% \end{figure}
+
+\subsection{Crisis and Post-Crisis Dynamics}
+
+Our results highlight the distinct dynamics of crisis and post-crisis periods. Crisis periods (both Financial Crisis and COVID-19) are associated with significantly higher default probabilities, with the Financial Crisis showing a stronger effect than the COVID-19 crisis. This differential impact may reflect the nature of the two crises: the Financial Crisis originated within the financial sector, while the COVID-19 shock was primarily an external health crisis with economic consequences.
+
+Post-crisis periods exhibit significantly lower default probabilities compared to both crisis and normal periods. This suggests a "risk reset" following crises, where banks adopt more conservative risk profiles. The strong negative interaction between leverage ratio and post-crisis periods (Model 8) indicates that higher leverage during post-crisis times is associated with even lower default probabilities. This could reflect market discipline and regulatory scrutiny that ensure only financially sound institutions maintain higher leverage after crises.
+
+These findings extend the work of \citet{berger2010did} and \citet{acharya2017testing} on post-crisis bank behavior, highlighting that the relationship between leverage and default risk is not static but evolves across different economic conditions. The post-crisis "cleaning effect" we observe suggests that crises may have a disciplining effect on the banking system, leading to a healthier relationship between leverage and risk afterward.
+
+\subsection{Country-Specific Effects}
+
+Perhaps our most robust finding is the strong country effect on default probabilities. U.S. banks consistently display higher default probabilities than Canadian banks, even after controlling for leverage ratios and economic conditions. This persistent difference points to structural and regulatory differences between the two banking systems.
+
+The Canadian banking system is characterized by:
+\begin{itemize}
+    \item Greater concentration with fewer, larger banks
+    \item More conservative risk management practices despite higher leverage ratios
+    \item A regulatory approach that emphasizes stability
+    \item Lower exposure to certain types of risky assets
+\end{itemize}
+
+These structural differences appear to contribute significantly to the lower default probabilities of Canadian banks, highlighting the importance of the broader institutional environment beyond simple capital ratios. This finding is consistent with the comparative banking system literature \citep{bordo2015comparing, calomiris2013explaining} that emphasizes how institutional and regulatory factors shape banking system stability.
+
+\subsection{Implications for Banking Regulation}
+
+Our findings suggest several implications for banking regulation:
+
+\begin{enumerate}
+    \item \textbf{Beyond simple leverage requirements:} While capital adequacy is important, our results suggest that regulatory frameworks should consider the broader institutional context rather than focusing exclusively on simple leverage requirements. The Canadian experience shows that higher leverage ratios can coexist with lower default risk when accompanied by appropriate regulatory oversight and risk management practices.
+    
+    \item \textbf{Crisis-contingent regulation:} The significant differences in default dynamics across normal, crisis, and post-crisis periods suggest the potential value of crisis-contingent regulatory approaches that adapt capital requirements to changing economic conditions. This aligns with the countercyclical capital buffer concept introduced in Basel III but suggests that even more adaptive approaches may be beneficial.
+    
+    \item \textbf{Learning from cross-country differences:} The persistent outperformance of Canadian banks in terms of default risk suggests that certain elements of the Canadian regulatory approach might be beneficial if adopted elsewhere. These include concentration limits, conservative underwriting standards, and integrated supervision.
+    
+    \item \textbf{Attention to post-crisis dynamics:} The significantly lower default probabilities in post-crisis periods, coupled with the stronger relationship between leverage and default during these times, indicates that regulators should pay special attention to the post-crisis environment and possibly consider different regulatory approaches during these periods.
+\end{enumerate}
+
+These implications align with recent research on optimal bank regulation \citep{miles2013optimal, kashyap2010financial} but emphasize the importance of institutional context and time-varying relationships that are sometimes overlooked in regulatory frameworks.
+
+\subsection{Limitations and Future Research}
+
+Our study has several limitations that point to directions for future research. First, our sample is limited to large banks in the U.S. and Canada, and results may not generalize to smaller institutions or other countries. Second, our default probability measure is model-based rather than reflecting actual defaults, given the rarity of major bank failures. Third, while we control for time-invariant bank characteristics through fixed effects, there may be time-varying bank characteristics beyond leverage ratios that influence default risk.
+
+Future research could extend our analysis by:
+\begin{itemize}
+    \item Including a broader set of countries to better understand cross-country differences
+    \item Incorporating additional bank-specific variables such as asset quality, liquidity ratios, and business model characteristics
+    \item Exploring alternative measures of default risk beyond structural model-based probabilities
+    \item Examining the specific regulatory changes following each crisis and their impact on bank behavior and default risk
+\end{itemize}
